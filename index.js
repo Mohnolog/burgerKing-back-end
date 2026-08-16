@@ -18,15 +18,28 @@ cloudinary.config({
 const app = express();
 
 // Configuration CORS pour autoriser l'envoi de cookies
-app.use(cors({
-  origin: [
-    "http://localhost:5173", // URL locale Vite
-    "http://localhost:5174", // URL locale Admin
-    process.env.FRONTEND_CLIENT_URL, // URL Netlify Client
-    process.env.FRONTEND_ADMIN_URL   // URL Netlify Admin
-  ],
-  credentials: true
-}));
+// On nettoie les valeurs undefined et les éventuels slashs à la fin
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  process.env.FRONTEND_CLIENT_URL,
+  process.env.FRONTEND_ADMIN_URL,
+  "https://king-burger-client.netlify.app" // Secours direct
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Autorise les requêtes sans origine (comme Postman) ou présentes dans la liste
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Bloqué par la politique CORS"));
+      }
+    },
+    credentials: true,
+  })
+);
 
 app.use(express.json());
 app.use(cookieParser());
