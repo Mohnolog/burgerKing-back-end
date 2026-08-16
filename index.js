@@ -1,10 +1,10 @@
 require("dotenv").config();
 const dns = require("dns");
-dns.setDefaultResultOrder("ipv4first"); // 👈 Force Node.js à utiliser l'IPv4 en priorité en cas de 
+dns.setDefaultResultOrder("ipv4first");
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
-const cookieParser = require("cookie-parser"); // Requis pour lire les cookies JWT
+const cookieParser = require("cookie-parser");
 const cloudinary = require("cloudinary").v2;
 
 // Configuration de Cloudinary
@@ -12,19 +12,19 @@ cloudinary.config({
   cloud_name: process.env.CLOUDINARY_NAME,
   api_key: process.env.CLOUDINARY_API_KEY,
   api_secret: process.env.CLOUDINARY_API_SECRET,
-  secure: true, // Ajoute "secure: true" pour forcer le HTTPS sur les URL générées
+  secure: true,
 });
 
 const app = express();
 
 // Configuration CORS pour autoriser l'envoi de cookies
-// On nettoie les valeurs undefined et les éventuels slashs à la fin
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
   process.env.FRONTEND_CLIENT_URL,
   process.env.FRONTEND_ADMIN_URL,
-  "https://king-burger-client.netlify.app" // Secours direct
+  "https://king-burger-client.netlify.app", // Client Netlify
+  "https://king-burger-admin.netlify.app",  // 👈 Admin Netlify ajouté ici
 ].filter(Boolean);
 
 app.use(
@@ -45,7 +45,8 @@ app.use(express.json());
 app.use(cookieParser());
 
 // Connexion à MongoDB
-mongoose.connect(process.env.MONGODB_URI)
+mongoose
+  .connect(process.env.MONGODB_URI)
   .then(() => console.log("Connecté à MongoDB 🍃"))
   .catch((err) => console.error("Erreur de connexion MongoDB :", err));
 
