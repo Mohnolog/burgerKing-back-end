@@ -10,7 +10,7 @@ const cloudinary = require("cloudinary").v2;
 const User = require("../models/User");
 
 // Clé secrète d'administration
-const ADMIN_SECRET = process.env.ADMIN_SECRET_KEY || "Moadano761614";
+const ADMIN_SECRET = process.env.ADMIN_SECRET_KEY;
 
 // Middleware pour vérifier le Token Bearer de l'utilisateur
 const isAuthenticated = async (req, res, next) => {
