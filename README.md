@@ -27,4 +27,28 @@ back-end
 └─ seed.js                             
                          
 
+
+## 🗺️ Schéma d'architecture
+
 ![Architecture du Back-end](./docs/schema-architecture-backend.png)
+
+
+Projet complet d'application de commande de burgers (Stack MERN).
+
+## 🚀 Démarrage en local
+
+### 1. back-end
+
+```bash
+cd back-end
+yarn
+yarn dev
+```
+
+
+## 🌐 Liens de Production
+- **Client :** https://king-burger-client.netlify.app
+
+- **Admin :** https://king-burger-admin.netlify.app
+
+- **Back-end API :** https://burgerking-back-end.onrender.com
