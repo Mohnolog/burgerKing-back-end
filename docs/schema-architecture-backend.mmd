@@ -1,0 +1,46 @@
+flowchart LR
+    FRONTS["Borne client<br/>et administration"] -. "HTTP" .-> INDEX["index.js<br/>Serveur Express"]
+
+    subgraph ROUTES["routes"]
+        USER["user.js<br/>/api/user"]
+        ORDER["order.js<br/>/api/orders"]
+        FOOD["food.js<br/>/api/products"]
+        CATEGORY["category.js<br/>/api/categories"]
+        PAYMENT["payment.js<br/>/api/payment"]
+    end
+
+    subgraph MODELS["models"]
+        MUSER["User"]
+        MORDER["Order"]
+        MFOOD["Food"]
+        MCATEGORY["Category"]
+    end
+
+    INDEX --> USER & ORDER & FOOD & CATEGORY & PAYMENT
+    INDEX --> DEFAULTS["tools/createDefaultCategories.js"]
+    ORDER & FOOD & CATEGORY --> AUTH["middlewares/auth.js<br/>Admin ou Demo"]
+    AUTH --> MUSER
+    USER --> MUSER
+    ORDER --> MORDER
+    FOOD --> MFOOD & MCATEGORY
+    CATEGORY --> MCATEGORY & MFOOD
+    FOOD --> BASE64["tools/convertToBase64.js"]
+    DEFAULTS --> MCATEGORY
+    SEED["seed.js<br/>Produits de départ"] --> MFOOD
+    RESET["tools/resetPassword.js"] --> MUSER
+
+    MODELS -.-> MONGO[("MongoDB")]
+    USER -. "images" .-> CLOUD[("Cloudinary")]
+    FOOD -. "images" .-> CLOUD
+    PAYMENT -. "paiement" .-> STRIPE[("Stripe")]
+
+    classDef entry fill:#e5502b,stroke:#333,color:#fff
+    classDef page fill:#2e7d4f,stroke:#333,color:#fff
+    classDef comp fill:#1f6f8b,stroke:#333,color:#fff
+    classDef data fill:#ffc53d,stroke:#333,color:#222
+    classDef ext fill:#222,stroke:#333,color:#fff
+    class INDEX entry
+    class USER,ORDER,FOOD,CATEGORY,PAYMENT page
+    class AUTH,DEFAULTS,BASE64,SEED,RESET comp
+    class MUSER,MORDER,MFOOD,MCATEGORY data
+    class FRONTS,MONGO,CLOUD,STRIPE ext
