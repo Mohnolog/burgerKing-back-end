@@ -20,9 +20,8 @@ router.post("/payment", async (req, res) => {
     const paymentIntent = await stripe.paymentIntents.create({
       amount: amountInCents,
       currency: "eur", // Devise en Euros
-      automatic_payment_methods: {
-        enabled: true,
-      },
+      // Carte uniquement : PayPal, Bancontact, etc. quittent le site et la commande serait perdue au retour
+      payment_method_types: ["card"],
     });
 
     // On renvoie le clientSecret nécessaire au composant React
