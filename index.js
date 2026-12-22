@@ -72,9 +72,9 @@ app.listen(process.env.PORT || 3000, () => {
 });
 
 
-// première aroborescence du projet MERN "Le Roi du Burger" :
+// première aroborescence du projet MERN :
 
-// le-roi-du-burger/
+// king-burger/
 // │
 // ├── server/                     # Partie BACK-END (Node.js / Express)
 // │   ├── config/
