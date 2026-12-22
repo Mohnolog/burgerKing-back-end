@@ -1,5 +1,6 @@
 const User = require("../models/User");
 
+// Admin : tous les droits. Demo : consultation uniquement (requêtes GET).
 const isAdmin = async (req, res, next) => {
   try {
     const token = req.headers.authorization?.replace("Bearer ", "") || req.cookies.token;
@@ -10,7 +11,10 @@ const isAdmin = async (req, res, next) => {
     }
 
     const user = await User.findOne({ token });
-    if (!user || user.userType !== "Admin") {
+    if (user?.userType === "Demo" && req.method !== "GET") {
+      return res.status(403).json({ message: "Action désactivée en mode démo" });
+    }
+    if (!user || !["Admin", "Demo"].includes(user.userType)) {
       return res.status(403).json({ message: "Accès réservé aux administrateurs" });
     }
 

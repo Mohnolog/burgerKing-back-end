@@ -33,6 +33,14 @@ const isAuthenticated = async (req, res, next) => {
   }
 };
 
+// Le compte démo est partagé : il ne doit pas pouvoir changer la photo
+const refuseDemo = (req, res, next) => {
+  if (req.user.userType === "Demo") {
+    return res.status(403).json({ message: "Action désactivée en mode démo" });
+  }
+  next();
+};
+
 // Convertisseur de fichier buffer vers Base64 pour Cloudinary
 const convertToBase64 = (file) => {
   return `data:${file.mimetype};base64,${file.data.toString("base64")}`;
@@ -131,7 +139,7 @@ router.post("/logout", (req, res) => {
 // ------------------- GESTION DE L'AVATAR -------------------
 
 // 1. Ajouter / Modifier la photo de profil
-router.post("/upload-avatar", isAuthenticated, fileUpload(), async (req, res) => {
+router.post("/upload-avatar", isAuthenticated, refuseDemo, fileUpload(), async (req, res) => {
   try {
     if (!req.files || !req.files.image) {
       return res.status(400).json({ success: false, message: "Aucune image envoyée" });
@@ -159,7 +167,7 @@ router.post("/upload-avatar", isAuthenticated, fileUpload(), async (req, res) =>
 });
 
 // 2. Supprimer la photo de profil
-router.delete("/remove-avatar", isAuthenticated, async (req, res) => {
+router.delete("/remove-avatar", isAuthenticated, refuseDemo, async (req, res) => {
   try {
     // Suppression sur Cloudinary
     await cloudinary.uploader.destroy(`burger_king/avatars/avatar_${req.user._id}`);
