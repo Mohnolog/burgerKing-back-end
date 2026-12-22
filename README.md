@@ -10,16 +10,19 @@ back-end
 ├─ middlewares                         
 │  └─ auth.js                          
 ├─ models                              
+│  ├─ Category.js                      
 │  ├─ Food.js                          
 │  ├─ Order.js                         
 │  └─ User.js                          
 ├─ routes                              
+│  ├─ category.js                      
 │  ├─ food.js                          
 │  ├─ order.js                         
 │  ├─ payment.js                       
 │  └─ user.js                          
 ├─ tools                               
-│  └─ convertToBase64.js               
+│  ├─ convertToBase64.js               
+│  └─ createDefaultCategories.js       
 ├─ index.js                            
 ├─ package-lock.json                   
 ├─ package.json                        

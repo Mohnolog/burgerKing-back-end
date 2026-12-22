@@ -6,6 +6,7 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 const cookieParser = require("cookie-parser");
 const cloudinary = require("cloudinary").v2;
+const createDefaultCategories = require("./tools/createDefaultCategories");
 
 // Configuration de Cloudinary
 cloudinary.config({
@@ -47,16 +48,21 @@ app.use(cookieParser());
 // Connexion à MongoDB
 mongoose
   .connect(process.env.MONGODB_URI)
-  .then(() => console.log("Connecté à MongoDB 🍃"))
+  .then(() => {
+    console.log("Connecté à MongoDB 🍃");
+    return createDefaultCategories();
+  })
   .catch((err) => console.error("Erreur de connexion MongoDB :", err));
 
 // Routes API
 const foodRoutes = require("./routes/food");
+const categoryRoutes = require("./routes/category");
 const userRoutes = require("./routes/user");
 const orderRoutes = require("./routes/order");
 const paymentRoutes = require("./routes/payment");
 
 app.use("/api/products", foodRoutes);
+app.use("/api/categories", categoryRoutes);
 app.use("/api/user", userRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/payment", paymentRoutes);

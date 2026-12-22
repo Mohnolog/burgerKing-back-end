@@ -4,6 +4,7 @@ const fileUpload = require("express-fileupload");
 const cloudinary = require("cloudinary").v2;
 
 const Food = require("../models/Food");
+const Category = require("../models/Category");
 const convertToBase64 = require("../tools/convertToBase64");
 const isAdmin = require("../middlewares/auth");
 
@@ -19,6 +20,10 @@ router.post("/add", isAdmin, fileUpload(), async (req, res) => {
         success: false,
         message: "Les champs name, price et category sont requis.",
       });
+    }
+
+    if (!(await Category.exists({ slug: String(category) }))) {
+      return res.status(400).json({ success: false, message: "Cette catégorie n'existe pas." });
     }
 
     // 1. Instanciation du produit dans Mongoose (pour générer l'ID _id)
