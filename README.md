@@ -7,6 +7,8 @@ API et serveur de la borne de commande King Burger.
 back-end                               
 ├─ docs                                
 │  └─ schema-architecture-backend.png  
+├─ illustrations                       
+│  └─ *.svg                            
 ├─ middlewares                         
 │  └─ auth.js                          
 ├─ models                              

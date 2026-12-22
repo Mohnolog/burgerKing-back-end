@@ -17,17 +17,17 @@ const productsData = [
   { name: "Double Cheeseburger", price: 2.9, category: "burgers", image: "https://res.cloudinary.com/lereacteur-apollo/image/upload/v1700062096/RNCP31114/BurgerKing-exam/Images/Double%20Cheeseburger.png" },
 
   // --- ACCOMPAGNEMENTS (SIDES) ---
-  { name: "Petites frites", price: 2.7, category: "sides", image: "https://res.cloudinary.com/lereacteur-apollo/image/upload/v1700062095/RNCP31114/BurgerKing-exam/Images/Petites%20frites.png" },
-  { name: "Moyennes frites", price: 3.3, category: "sides", image: "https://res.cloudinary.com/lereacteur-apollo/image/upload/v1700062096/RNCP31114/BurgerKing-exam/Images/Moyennes%20frites.png" },
-  { name: "Grandes frites", price: 3.4, category: "sides", image: "https://res.cloudinary.com/lereacteur-apollo/image/upload/v1700062096/RNCP31114/BurgerKing-exam/Images/Grandes%20frites.png" },
+  { name: "Petites frites", price: 2.7, category: "sides", image: "https://res.cloudinary.com/dbybcznqo/image/upload/v1797974185/king-burger/illustrations/petites-frites.svg" },
+  { name: "Moyennes frites", price: 3.3, category: "sides", image: "https://res.cloudinary.com/dbybcznqo/image/upload/v1797974185/king-burger/illustrations/moyennes-frites.svg" },
+  { name: "Grandes frites", price: 3.4, category: "sides", image: "https://res.cloudinary.com/dbybcznqo/image/upload/v1797974185/king-burger/illustrations/grandes-frites.svg" },
   { name: "Bouchées piquantes au fromage (4)", price: 4.0, category: "sides", image: "https://res.cloudinary.com/lereacteur-apollo/image/upload/v1700062094/RNCP31114/BurgerKing-exam/Images/Chili%20Cheese%20%284%29.png" },
   { name: "Nuggets dorés (6)", price: 6.3, category: "sides", image: "https://res.cloudinary.com/lereacteur-apollo/image/upload/v1700062096/RNCP31114/BurgerKing-exam/Images/%286%29%20King%20Nuggets.png" },
 
   // --- BOISSONS (DRINKS) ---
-  { name: "Cola (33cl)", price: 2.8, category: "drinks", image: "https://res.cloudinary.com/lereacteur-apollo/image/upload/v1700062095/RNCP31114/BurgerKing-exam/Images/Coca-Cola%C2%AE%20%2825cl%29.png" },
-  { name: "Cola sans sucres (50cl)", price: 3.6, category: "drinks", image: "https://res.cloudinary.com/lereacteur-apollo/image/upload/v1700062096/RNCP31114/BurgerKing-exam/Images/Coca-Cola%20Sans%20Sucres%C2%AE%20%2850cl%29.png" },
-  { name: "Eau minérale (50cl)", price: 3.2, category: "drinks", image: "https://res.cloudinary.com/lereacteur-apollo/image/upload/v1700062095/RNCP31114/BurgerKing-exam/Images/Vittel%C2%AE%20%2850cl%29.png" },
-  { name: "Limonade citron (50cl)", price: 3.6, category: "drinks", image: "https://res.cloudinary.com/lereacteur-apollo/image/upload/v1700062095/RNCP31114/BurgerKing-exam/Images/Sprite%C2%AE%20Go%C3%BBt%20Original%20sans%20sucres%20%2850cl%29.png" }
+  { name: "Cola (33cl)", price: 2.8, category: "drinks", image: "https://res.cloudinary.com/dbybcznqo/image/upload/v1797974185/king-burger/illustrations/cola.svg" },
+  { name: "Cola sans sucres (50cl)", price: 3.6, category: "drinks", image: "https://res.cloudinary.com/dbybcznqo/image/upload/v1797974185/king-burger/illustrations/cola-sans-sucres.svg" },
+  { name: "Eau minérale (50cl)", price: 3.2, category: "drinks", image: "https://res.cloudinary.com/dbybcznqo/image/upload/v1797974185/king-burger/illustrations/eau-minerale.svg" },
+  { name: "Limonade citron (50cl)", price: 3.6, category: "drinks", image: "https://res.cloudinary.com/dbybcznqo/image/upload/v1797974185/king-burger/illustrations/limonade-citron.svg" }
 ];
 
 const seedDB = async () => {
