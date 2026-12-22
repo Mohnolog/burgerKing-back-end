@@ -56,4 +56,4 @@ yarn dev
 
 - **Admin :** https://king-burger-admin.netlify.app
 
-- **Back-end API :** https://burgerking-back-end.onrender.com
+- **Back-end API :** https://king-burger-back-end.onrender.com
