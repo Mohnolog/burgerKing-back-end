@@ -148,7 +148,7 @@ router.post("/upload-avatar", isAuthenticated, refuseDemo, fileUpload(), async (
     const picture = req.files.image;
     // Envoi de l'image sur Cloudinary dans un dossier "avatars"
     const uploadResult = await cloudinary.uploader.upload(convertToBase64(picture), {
-      folder: "burger_king/avatars",
+      folder: "king-burger/avatars",
       public_id: `avatar_${req.user._id}`, // Écrase l'ancienne image si réuploadée
     });
 
@@ -170,7 +170,7 @@ router.post("/upload-avatar", isAuthenticated, refuseDemo, fileUpload(), async (
 router.delete("/remove-avatar", isAuthenticated, refuseDemo, async (req, res) => {
   try {
     // Suppression sur Cloudinary
-    await cloudinary.uploader.destroy(`burger_king/avatars/avatar_${req.user._id}`);
+    await cloudinary.uploader.destroy(`king-burger/avatars/avatar_${req.user._id}`);
 
     // Retrait du champ avatar dans MongoDB
     req.user.account.avatar = null;
