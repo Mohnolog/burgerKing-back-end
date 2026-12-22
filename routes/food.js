@@ -5,10 +5,11 @@ const cloudinary = require("cloudinary").v2;
 
 const Food = require("../models/Food");
 const convertToBase64 = require("../tools/convertToBase64");
+const isAdmin = require("../middlewares/auth");
 
 // 1. Ajouter un produit -> POST /api/products/add
 // On ajoute le middleware fileUpload() directement sur cette route
-router.post("/add", fileUpload(), async (req, res) => {
+router.post("/add", isAdmin, fileUpload(), async (req, res) => {
   try {
     const { name, price, category } = req.body;
 
@@ -78,7 +79,7 @@ router.get("/", async (req, res) => {
 });
 
 // 3. Supprimer un produit -> DELETE /api/products/:id
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", isAdmin, async (req, res) => {
   try {
     const foodId = req.params.id;
 

@@ -37,7 +37,7 @@ router.post("/", async (req, res) => {
 });
 
 // 2. Récupérer toutes les commandes -> GET /api/orders
-router.get("/", async (req, res) => {
+router.get("/", isAdmin, async (req, res) => {
   try {
     const orders = await Order.find().sort({ createdAt: -1 });
     return res.status(200).json({ success: true, data: orders });
@@ -47,7 +47,7 @@ router.get("/", async (req, res) => {
 });
 
 // 3. Mettre à jour le statut d'une commande -> POST /api/orders/status
-router.post("/status", async (req, res) => {
+router.post("/status", isAdmin, async (req, res) => {
   try {
     const { orderId, status } = req.body;
 
@@ -68,7 +68,7 @@ router.post("/status", async (req, res) => {
 });
 
 // 4. Supprimer une commande -> DELETE /api/orders/:id
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", isAdmin, async (req, res) => {
   try {
     const deletedOrder = await Order.findByIdAndDelete(req.params.id);
 

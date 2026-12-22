@@ -4,7 +4,8 @@ const isAdmin = async (req, res, next) => {
   try {
     const token = req.headers.authorization?.replace("Bearer ", "") || req.cookies.token;
 
-    if (!token) {
+    // Un cookie "j:{...}" est converti en objet : on n'accepte que du texte
+    if (!token || typeof token !== "string") {
       return res.status(401).json({ message: "Non autorisé, token manquant" });
     }
 
